@@ -22,7 +22,7 @@
     ./../../../modules/home-manager/just.nix
     ./../../../modules/home-manager/jq.nix
     ./../../../modules/home-manager/man.nix
-    ./../../../modules/home-manager/neovim.nix
+    # ./../../../modules/home-manager/neovim.nix
     ./../../../modules/home-manager/command-not-found.nix
     ./../../../modules/home-manager/nh
     ./../../../modules/home-manager/nodejs.nix
@@ -59,18 +59,18 @@
       cloudflared
       #################### Desktop Applications ####################
       bruno
-      # freecad # currently broken
+      freecad
       libreoffice-qt
       pinta
       quickgui
       scrcpy
       vscode
       ################ Required for kickstart.nvim #################
-      gnumake
-      gcc
-      lua
-      ripgrep
-      unzip
+      # gnumake
+      # gcc
+      # lua
+      # ripgrep
+      # unzip
     ];
 
     # You can update Home Manager without changing this value. See

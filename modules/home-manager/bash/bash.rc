@@ -406,14 +406,24 @@ _timer_stop() {
 _prompt_command() {
     declare -ri exit_code=$?
 
-    # Add a newline if the previous command output did not end with one
+    # Start on a new line if the previous line didn't end with one and leave a | with inverted colors at the end of the
+    # line so I know the new line came from the prompt.
+    #
+    # How it works: %*s takes two parameters, the width and the string to print. If the string is shorter than the width
+    # the remaining width is padded with spaces. Setting the width to COLUMNS - 1 ensures that the cursor is moved to
+    # the last column in an empty line or somewhere on the next line if the cursor was not at the start of a line.
+    # \r moves the cursor back to the beginning of the line after printing the padded spaces.
+    # \e7m reverses the color of the following characters until \e[0m is encountered.
 
+    # Old way (prone to timing issues):
     # If the cursor is not at column 0, the previous command didn't end with a
     # newline. Print one now so readline's prompt-width model (which always
     # assumes the prompt starts at column 0) stays correct.
-    declare -i col
-    IFS=';' read -rsd 'R' -t 0.1 -p $'\e[6n' _ col
-    (( ${col:-1} > 1 )) && echo
+    # declare -i col
+    # IFS=';' read -rsd 'R' -t 0.3 -p $'\e[6n' _ col
+    # (( ${col:-1} > 1 )) && echo
+
+    printf '\e[7m|\e[0m%*s\r' $(( COLUMNS - 1 )) ''
 
     _DURATION="  ${ _timer_stop; } "
     unset timer
@@ -437,7 +447,3 @@ trap _timer_start DEBUG INT
 # PROMPT_COMMAND must be a single command so that it matches BASH_COMMAND in _timer_start, otherwise the timer will be
 # reset just before it is stopped because the DEBUG trap is triggered by PROMPT_COMMAND
 PROMPT_COMMAND="_prompt_command"
-
-#1497B8
-
-colors=("102;102;102" "255;255;255" "20;151;184" "20;129;184" "20;184;121" "102;102;102")

@@ -12,7 +12,7 @@
       };
       alias = {
         logg = "log --oneline --graph --all --decorate";
-        log1 = "git log --date=short --pretty=format:'%C(bold blue)%ad%C(reset): %s'";
+        log1 = "log --date=short --pretty=format:'%C(bold blue)%ad%C(reset): %s'";
         sb = "status -sb";
         ss = "status -s";
         checkoutt = "!git checkout $(git branch --format='%(refname:short)' | fzf --reverse)";

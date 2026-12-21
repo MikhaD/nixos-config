@@ -27,8 +27,8 @@
   home.packages = with pkgs; [
     # inputs.emulators.packages.${stdenv.system}.default
     # google-cloud-sql-proxy
-    jetbrains.idea
-    jetbrains.pycharm
+    intellij-idea
+    pycharm
     # pgloader
     # stdenv.cc.cc.lib
   ];
