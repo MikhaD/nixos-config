@@ -6,6 +6,6 @@
   };
 
   programs.bash.shellAliases = {
-    gc = "nh clean all --ask --keep 3 --optimise";
+    gc = "f() { if [[ -n $1 ]]; then nh clean all --ask --keep $1; else nh clean all --ask; fi }; f";
   };
 }
