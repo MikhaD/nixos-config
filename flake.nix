@@ -94,7 +94,11 @@
         apps.default = {
           # inspired by https://github.com/librephoenix/nixos-config/blob/95e3002ce7e5519f8692d1903b7cff7110d99c00/flake.nix#L146
           type = "app";
-          program = toString ./install.sh;
+          program = pkgs.lib.getExe (pkgs.writeShellApplication {
+            name = "install";
+            runtimeInputs = with pkgs; [git gh openssh];
+            text = builtins.readFile ./install.sh;
+          });
           meta.description = "Install script to set up a system using this config";
         };
         # tell nix which formatter to use when you run nix fmt <filename/dir>
