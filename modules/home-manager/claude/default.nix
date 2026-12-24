@@ -25,12 +25,14 @@
 
         "cc-plugin-telemetry@builtin" = false;
       };
+      # Each file in ./hooks is a PreToolUse entry ({matcher, hooks}). Exit 2 blocks the tool call and shows stderr to Claude.
+      hooks.PreToolUse = map (f: import f {inherit lib pkgs;}) (lib.filesystem.listFilesRecursive ./hooks);
     };
     mcpServers = {
-      # nixos = {
-      #   type = "stdio";
-      #   command = lib.getExe pkgs.mcp-nixos;
-      # };
+      nixos = {
+        type = "stdio";
+        command = lib.getExe pkgs.mcp-nixos;
+      };
       svelte = {
         type = "http";
         url = "https://mcp.svelte.dev/mcp";
@@ -51,6 +53,17 @@
         url = "https://docs.mcp.cloudflare.com/mcp";
       };
     };
+    skills = ./skills;
+    # System prompt (global CLAUDE.md)
+    context = ''
+      ## Global rules
+      1. Always prefer the serena mcp server for the following code actions. In general if the serena mcp server can handle a code or file system action, prefer it over other ways of performing it.
+        - Finding relevant code and project files
+        - Reading code and project files
+        - Performing code modifications
+      2. Prefer -, " and other keyboard punctuation over emdashes (—), curly quotes (“ ”) and other typographic symbols in writing and responses.
+      3. Always be concise in writing and responses.
+    '';
   };
 
   # Linked directly rather than via programs.claude-code.plugins: that option wraps the plugin in a directory of
@@ -58,8 +71,8 @@
   home.file."${config.programs.claude-code.configDir}/skills/ponytail".source = inputs.ponytail;
 
   home.sessionVariables = {
-    # Avoid sending all tool descriptions to Claude upon startup, thus saving tokens. Instead, Claude will search for tools as needed (but there are no guarantees that it will search optimally, of course).
+    # Save tokens by not loading tool descriptions on startup. Claude searches for tools as needed (no guarantee it will search optimally).
     # ENABLE_TOOL_SEARCH = "true";
-    SERENA_HOME = "${config.xdg.configHome}/serena"; # Removes .serena from ~
+    SERENA_HOME = "${config.xdg.configHome}/serena"; # Remove .serena from ~
   };
 }

@@ -8,7 +8,7 @@
     ./../../../modules/home-manager/bash
     ./../../../modules/home-manager/bat.nix
     # ./../../../modules/home-manager/chromium.nix
-    ./../../../modules/home-manager/claude.nix
+    ./../../../modules/home-manager/claude
     ./../../../modules/home-manager/curl.nix
     ./../../../modules/home-manager/dig.nix
     ./../../../modules/home-manager/discord.nix

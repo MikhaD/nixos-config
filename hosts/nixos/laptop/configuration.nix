@@ -18,6 +18,7 @@
     ./../../../modules/nixos/services/keyd
     ./../../../modules/nixos/services/pipewire.nix
     ./../../../modules/nixos/services/thermald.nix
+    # ./../../../modules/nixos/services/cloudflared.nix
 
     # ./../../../modules/home-manager
     ./../../../modules/nixos/system/user.nix
