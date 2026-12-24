@@ -48,27 +48,27 @@
       dsadmin = let
         src = inputs.dsadmin;
         version = src.shortRev;
-        # https://nixos.org/manual/nixpkgs/stable/#javascript-yarn2nix-mkYarnPackage
-        frontend = pkgs.mkYarnPackage {
+        frontend = pkgs.stdenv.mkDerivation {
           pname = "dsadmin-frontend";
           inherit version src;
-          packageJSON = "${src}/package.json";
-          yarnLock = "${src}/yarn.lock";
 
-          nativeBuildInputs = [pkgs.nodejs];
+          offlineCache = pkgs.fetchYarnDeps {
+            yarnLock = "${src}/yarn.lock";
+            hash = "sha256-BPU9KZP56tClb0CkxGG6YqbrYpYeSZO+UIYn7lAjM+s=";
+          };
+
+          nativeBuildInputs = [pkgs.yarnConfigHook pkgs.nodejs];
 
           buildPhase = ''
-            cp -r $src/* .
-            chmod +w public
-            ${pkgs.nodejs}/bin/node build.mjs
+            runHook preBuild
+            node build.mjs
+            runHook postBuild
           '';
 
           installPhase = ''
             mkdir -p $out
             cp -r public/* $out/
           '';
-
-          doDist = false;
         };
       in
         pkgs.buildGoModule {
