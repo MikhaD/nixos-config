@@ -82,10 +82,25 @@ else
 		cat "$key.pub"
 		read -rp "Press enter once it has been added..."
 	else
-		# only log in if not already authenticated with the needed scope
+		# gh uses GH_TOKEN directly, avoiding the interactive (browser) login flow
+		token_file=$HOME/gh_token
+		if [[ -z ${GH_TOKEN:-} && -f $token_file ]]; then
+			GH_TOKEN=$(<"$token_file")
+			export GH_TOKEN
+		fi
+		if [[ -z ${GH_TOKEN:-} ]]; then
+			echo "No GitHub token found. Create one at https://github.com/settings/tokens with the admin:public_key scope, then either:"
+			echo "  save it to $token_file, or"
+			echo "  run: export GH_TOKEN=\"<token>\""
+			echo "and re-run this script."
+			exit 1
+		fi
 		if ! gh ssh-key add "$key.pub" --title "$(hostname)"; then
-			gh auth login --git-protocol ssh --skip-ssh-key --scopes admin:public_key
-			gh ssh-key add "$key.pub" --title "$(hostname)"
+			echo "Failed to add the key. Check the token is valid and has the admin:public_key scope."
+			exit 1
+		fi
+		if [[ -f $token_file ]]; then
+			echo "Key added. You can now delete $token_file."
 		fi
 	fi
 	if ! github_ok; then
@@ -154,8 +169,12 @@ host_dir=$REPO_DIR/hosts/nixos/$host
 
 hw=$host_dir/hardware-configuration.nix
 regen=y
-if [[ -f $hw ]]; then
+if [[ -f $hw && $host == "$(hostname)" ]]; then
 	read -rp "Regenerate $hw for this machine? [y/N]: " regen
+elif [[ -f $hw ]]; then
+	# hostname mismatch (e.g. fresh install named "nixos") means the stored disk UUIDs are likely stale
+	read -rp "Regenerate $hw for this machine? [Y/n]: " regen
+	regen=${regen:-y}
 fi
 if [[ $regen == "y" || $regen == "Y" ]]; then
 	nixos-generate-config --show-hardware-config >"$hw"

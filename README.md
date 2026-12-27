@@ -64,9 +64,9 @@ Format all nix files in the repo (run in the same dir as the flake.nix):
 nix fmt .
 ```
 ### Install
-Install this configuration on a new NixOS system:
+Install this configuration on a new NixOS system. To let the script add an SSH key to GitHub, first save a token with the `admin:public_key` scope to `~/gh_token` or `export GH_TOKEN="<token>"`:
 ```sh
-nix-shell -p git --command "nix run --experimental-features 'nix-command flakes pipe-operators' github:MikhaD/nixos-config"
+nix run --experimental-features 'nix-command flakes pipe-operators' github:MikhaD/nixos-config
 ```
 ### Repl
 Open a nix repl with the flake loaded
@@ -165,3 +165,5 @@ boot.kernelPackages = pkgs.linuxPackagesFor (pkgs.linux_6_17.override {
 - Try alacritty. Need to see if it is possible to fix badly sized powerline icons.
 - Start using stylix
 - Switch to dendretic configuration pattern
+- Account for the possibility of $VIRTUAL_ENV being set, but deactivate not being available (happens if a nix shell is entered from within a virtualenv)
+- Update bash readme with new functionality (CD override, git diff from main etc)
