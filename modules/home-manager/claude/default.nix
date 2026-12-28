@@ -47,6 +47,8 @@
           "--open-web-dashboard"
           "False"
         ];
+        # Serena launches Python LSPs (pyright etc.) via uvx; it reads $UVX and finds uv beside it, so uv stays off PATH.
+        env.UVX = lib.getExe' pkgs.uv "uvx";
       };
       cloudflare = {
         type = "http";
