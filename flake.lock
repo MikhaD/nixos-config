@@ -246,6 +246,29 @@
         "type": "gitlab"
       }
     },
+    "plasma-manager": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797184887,
+        "narHash": "sha256-Z0iM55+w5aV4in4HWxaW59f2GmDpcpD6imwwUJmgbzg=",
+        "owner": "nix-community",
+        "repo": "plasma-manager",
+        "rev": "d6a5bbf2124e734318b295fc6ed482611bf210dc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "plasma-manager",
+        "type": "github"
+      }
+    },
     "ponytail": {
       "flake": false,
       "locked": {
@@ -320,6 +343,7 @@
         "nix-index-database": "nix-index-database",
         "nix-on-droid": "nix-on-droid",
         "nixpkgs": "nixpkgs",
+        "plasma-manager": "plasma-manager",
         "ponytail": "ponytail",
         "secrets": "secrets",
         "serena": "serena"

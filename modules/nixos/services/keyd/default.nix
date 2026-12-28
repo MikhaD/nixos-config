@@ -19,6 +19,9 @@
           "f20:A" = {};
           "f23:C" = {};
           "f24:S" = {};
+          meta = {
+            s = "command(systemctl suspend)"; # Meta + S → Sleep (keyd runs commands as root)
+          };
           control = {
             # Ctrl + CapsLock → CapsLock
             capslock = "capslock";

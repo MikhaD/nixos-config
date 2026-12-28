@@ -4,7 +4,7 @@
 
     ./../../../modules/nixos/programs/ssh.nix
 
-    ./../../../modules/nixos/desktop-environments/kde.nix
+    ./../../../modules/nixos/desktop-environments/plasma.nix
     # ./../../../modules/nixos/desktop-environments/hyprland.nix
     ./../../../modules/nixos/system/bluetooth.nix
     ./../../../modules/nixos/system/boot.nix
