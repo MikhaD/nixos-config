@@ -17,6 +17,13 @@
       pointSize = 10;
     };
 
+    kwin = {
+      edgeBarrier = 0;
+      cornerBarrier = true;
+    };
+    # No plasma-manager option for screen edge actions. Only top-left has a default (overview); 9 = no edge
+    configFile.kwinrc.Effect-overview.BorderActivate = 9;
+
     # IDs are hex, from /proc/bus/input/devices. Each touchpad also exposes a "Mouse" device.
     # input.touchpads = [
     #   {
