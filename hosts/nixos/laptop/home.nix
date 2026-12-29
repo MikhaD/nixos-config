@@ -29,6 +29,7 @@
     ./../../../modules/home-manager/nom.nix
     ./../../../modules/home-manager/obs.nix
     ./../../../modules/home-manager/obsidian
+    ./../../../modules/home-manager/plasma.nix
     ./../../../modules/home-manager/python.nix
     ./../../../modules/home-manager/tree.nix
     ./../../../modules/home-manager/lsd.nix

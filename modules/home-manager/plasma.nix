@@ -59,6 +59,7 @@
             kickoff = {
               icon = "nix-snowflake";
               compactDisplayStyle = true;
+              popupHeight = 2000; # pixels; no "max" option, Plasma clamps the popup to the screen
               settings.General.systemFavorites = "suspend\\,hibernate\\,reboot\\,shutdown";
             };
           }
@@ -81,6 +82,7 @@
                 "org.kde.plasma.brightness"
                 "org.kde.plasma.mediacontroller"
                 "org.kde.kdeconnect"
+                "org.kde.merkuro.contact.applet"
               ];
               items.configs."org.kde.plasma.weather".config.Units = {
                 pressureUnit = 5010;
