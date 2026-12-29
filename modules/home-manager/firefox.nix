@@ -72,6 +72,77 @@ in {
           "browser.theme.native-theme" = true; # about:addons "Use Linux system theme"
           "browser.compactmode.show" = true; # Firefox hides the compact option unless this is set
           "browser.uidensity" = 1; # 1 = compact
+          "browser.toolbars.bookmarks.visibility" = "always"; # always | newtab | never
+          # Toolbar layout, copied from about:config
+          # Add-on buttons are named <add-on id>-browser-action; ones not installed in a profile are ignored.
+          "browser.uiCustomization.state" = builtins.toJSON {
+            placements = {
+              widget-overflow-fixed-list = [];
+              unified-extensions-area = [
+                "tubemod_extension_com-browser-action"
+                "sponsorblocker_ajay_app-browser-action"
+                "_a4c4eda4-fb84-4a84-b4a1-f7c1cbf2a1ad_-browser-action"
+                "_crw-extension-firefox-browser-action"
+                "tab-session-manager_sienori-browser-action"
+                "cookieautodelete_kennydo_com-browser-action"
+                "jid1-kkzogwgsw3ao4q_jetpack-browser-action"
+                "addon_darkreader_org-browser-action"
+              ];
+              nav-bar = [
+                "sidebar-button"
+                "back-button"
+                "forward-button"
+                "stop-reload-button"
+                "privatebrowsing-button"
+                "vertical-spacer"
+                "urlbar-container"
+                "downloads-button"
+                "fxa-toolbar-menu-button"
+                "unified-extensions-button"
+                "reset-pbm-toolbar-button"
+                "ublock0_raymondhill_net-browser-action"
+                "support_lastpass_com-browser-action"
+                "_60e27487-c779-464c-8698-ad481b718d5f_-browser-action"
+              ];
+              toolbar-menubar = ["menubar-items"];
+              TabsToolbar = [
+                "tabbrowser-tabs"
+                "new-tab-button"
+                "customizableui-special-spring3"
+                "alltabs-button"
+                "smartwindow-group-tabs-button"
+                "ai-window-toggle"
+              ];
+              vertical-tabs = [];
+              PersonalToolbar = [
+                "personal-bookmarks"
+                "developer-button"
+                "preferences-button"
+              ];
+            };
+            seen = [
+              "developer-button"
+              "profiler-button"
+              "screenshot-button"
+              "reset-pbm-toolbar-button"
+              "smartwindow-group-tabs-button"
+              "ai-window-toggle"
+              "_a4c4eda4-fb84-4a84-b4a1-f7c1cbf2a1ad_-browser-action"
+              "sponsorblocker_ajay_app-browser-action"
+              "support_lastpass_com-browser-action"
+              "_crw-extension-firefox-browser-action"
+              "tab-session-manager_sienori-browser-action"
+              "ublock0_raymondhill_net-browser-action"
+              "cookieautodelete_kennydo_com-browser-action"
+              "jid1-kkzogwgsw3ao4q_jetpack-browser-action"
+              "tubemod_extension_com-browser-action"
+              "addon_darkreader_org-browser-action"
+              "_60e27487-c779-464c-8698-ad481b718d5f_-browser-action"
+            ];
+            dirtyAreaCache = ["nav-bar" "vertical-tabs" "PersonalToolbar" "toolbar-menubar" "TabsToolbar" "unified-extensions-area"];
+            currentVersion = 28;
+            newElementCount = 7;
+          };
         };
         search = {
           force = true; # Firefox replaces the search config symlink otherwise; settings made in Firefox are lost on switch
