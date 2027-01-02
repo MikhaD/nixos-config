@@ -22,6 +22,10 @@
           meta = {
             s = "command(systemctl suspend)"; # Meta + S → Sleep (keyd runs commands as root)
           };
+          # Without this, Meta+Shift+S also matches the meta layer above and suspends instead of opening Spectacle
+          "meta+shift" = {
+            s = "M-S-s";
+          };
           control = {
             # Ctrl + CapsLock → CapsLock
             capslock = "capslock";

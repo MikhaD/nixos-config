@@ -72,6 +72,8 @@
   # top-level symlinks, so Claude Code rejects ponytail's manifest hook paths as escaping the plugin directory.
   home.file."${config.programs.claude-code.configDir}/skills/ponytail".source = inputs.ponytail;
 
+  xdg.mimeApps.defaultApplications."x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
+
   home.sessionVariables = {
     # Save tokens by not loading tool descriptions on startup. Claude searches for tools as needed (no guarantee it will search optimally).
     # ENABLE_TOOL_SEARCH = "true";

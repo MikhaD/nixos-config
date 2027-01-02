@@ -4,14 +4,30 @@
 {inputs, ...}: {
   imports = [inputs.plasma-manager.homeModules.plasma-manager];
 
+  home.file.".face.icon".source = ../../.assets/profile.png; # profile picture, read by kickoff & lock screen
+
   programs.plasma = {
     enable = true;
 
     workspace = {
       lookAndFeel = "org.kde.breezedark.desktop";
-      wallpaper = ../../.assets/wallpapers/nix.png;
+      # builtins.path gives the image its own store path that the generation depends on; a bare flake path points into the flake source, which gets GC'd
+      wallpaper = builtins.path {
+        path = ../../.assets/wallpapers/nix.png;
+        name = "nix-wallpaper.png";
+      };
     };
 
+    krunner.position = "center";
+    kscreenlocker = {
+      lockOnResume = true;
+      timeout = 15; #               minutes
+      passwordRequiredDelay = 30; # seconds
+    };
+    spectacle.shortcuts = {
+      launch = ["Print"]; # default included Meta+Shift+S, moved below
+      captureRectangularRegion = ["Meta+Shift+S"];
+    };
     fonts.fixedWidth = {
       family = "JetBrainsMono Nerd Font";
       pointSize = 10;
@@ -66,7 +82,7 @@
             kickoff = {
               icon = "nix-snowflake";
               compactDisplayStyle = true;
-              popupHeight = 2000; # pixels; no "max" option, Plasma clamps the popup to the screen
+              popupHeight = 800; # pixels; no "max" option, Plasma clamps the popup to the screen
               settings.General.systemFavorites = "suspend\\,hibernate\\,reboot\\,shutdown";
             };
           }

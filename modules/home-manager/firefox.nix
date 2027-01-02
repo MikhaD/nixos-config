@@ -204,4 +204,16 @@ in {
     mimeType = ["text/html" "text/xml" "application/xhtml+xml" "x-scheme-handler/http" "x-scheme-handler/https"];
     settings.StartupWMClass = "firefox-devedition";
   };
+  xdg.mimeApps.defaultApplications = lib.genAttrs [
+    "text/html"
+    "application/xhtml+xml"
+    "application/x-extension-htm"
+    "application/x-extension-html"
+    "application/x-extension-shtml"
+    "application/x-extension-xht"
+    "application/x-extension-xhtml"
+    "x-scheme-handler/http"
+    "x-scheme-handler/https"
+    "x-scheme-handler/chrome"
+  ] (_: "firefox-devedition.desktop");
 }

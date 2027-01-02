@@ -35,5 +35,5 @@
     GTK_USE_PORTAL = 1;
   };
 
-  system.stateVersion = "24.05"; # DO NOT CHANGE
+  system.stateVersion = "26.05"; # DO NOT CHANGE
 }

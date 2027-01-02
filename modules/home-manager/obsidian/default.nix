@@ -161,4 +161,5 @@
       ];
     };
   };
+  xdg.mimeApps.defaultApplications."x-scheme-handler/obsidian" = "obsidian.desktop";
 }
