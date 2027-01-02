@@ -1,5 +1,5 @@
 {pkgs, ...}: {
-  default-user.extraGroups = ["podman" "docker"];
+  default-user.extraGroups = ["docker"];
 
   virtualisation = {
     containers.enable = true;
@@ -8,11 +8,6 @@
       daemon.settings = {
         log-driver = "local";
       };
-    };
-    podman = {
-      enable = true;
-      # dockerCompat = true; # creates "docker" alias for podman
-      defaultNetwork.settings.dns_enabled = true;
     };
   };
 
